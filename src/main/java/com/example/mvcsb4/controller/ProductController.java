@@ -1,6 +1,5 @@
 package com.example.mvcsb4.controller;
 
-
 import com.example.mvcsb4.model.Product;
 import com.example.mvcsb4.model.ProductV2;
 import lombok.extern.slf4j.Slf4j;
@@ -9,11 +8,10 @@ import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
-import java.util.HashMap;
 import java.util.Map;
 
 @RestController
-@RequestMapping("/api/products")
+@RequestMapping(path = "/api/v{version}/products")
 @Slf4j
 public class ProductController {
 
@@ -31,15 +29,15 @@ public class ProductController {
                 .build());
     }
 
-    @GetMapping(value = "/{id}", version = "1.0")
+    @GetMapping(value = "/{id}", version = "1")
     public Product getProductById(@PathVariable Integer id) {
-        log.info("Get Product for id {}", id);
+        log.info("Get Product V1 for id {}", id);
         return products.get(id);
     }
 
-    @GetMapping(value = "/{id}", version = "2.0")
+    @GetMapping(value = "/{id}", version = "2")
     public ProductV2 getProductByIdV2(@PathVariable Integer id) {
-        log.info("Get Product for id {}", id);
+        log.info("Get Product V2 for id {}", id);
         return products2.get(id);
     }
 }
